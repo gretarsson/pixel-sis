@@ -1,0 +1,210 @@
+{
+  "archive_name": "OneDrive_1_11-5-2026.zip",
+  "archive_sha256": "7c02550130cb088aa242fa506bbccb9079bcb197ea490c444190856689e9691c",
+  "archive_size_bytes": 591594418,
+  "extensions": {
+    ".json": 904,
+    ".xlsx": 1
+  },
+  "json_schema_key_sets": [
+    [
+      "b",
+      "count",
+      "g",
+      "idx",
+      "name",
+      "r",
+      "triplets"
+    ]
+  ],
+  "by_folder": {
+    "0.1MPI": {
+      "files": 86,
+      "points": 5947,
+      "empty_files": 19
+    },
+    "0.2MPI": {
+      "files": 92,
+      "points": 57848,
+      "empty_files": 7
+    },
+    "0.3MPI": {
+      "files": 94,
+      "points": 698353,
+      "empty_files": 0
+    },
+    "0.5MPI": {
+      "files": 96,
+      "points": 954039,
+      "empty_files": 0
+    },
+    "1MPI": {
+      "files": 176,
+      "points": 1927648,
+      "empty_files": 0
+    },
+    "3MPI": {
+      "files": 142,
+      "points": 7868067,
+      "empty_files": 0
+    },
+    "6MPI": {
+      "files": 146,
+      "points": 7354099,
+      "empty_files": 0
+    },
+    "9MPI": {
+      "files": 72,
+      "points": 4148803,
+      "empty_files": 0
+    }
+  },
+  "total_points": 23014804,
+  "all_declared_counts_match_triplet_lengths": true,
+  "workbooks": [
+    {
+      "member": "pSyn Voxel Coordinate Files Metadata.xlsx",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "state": "visible"
+        }
+      ],
+      "worksheets": [
+        {
+          "member": "xl/worksheets/sheet1.xml",
+          "dimension": "A1:E496",
+          "populated_xml_rows": 496,
+          "header": [
+            "3-Digit ID",
+            "Cohort",
+            "Timepoint (MPI)",
+            "Brain on slide",
+            "Brain ID"
+          ],
+          "formulas": 0,
+          "hyperlinks": 0
+        }
+      ],
+      "defined_names": 0,
+      "comment_parts": [],
+      "external_link_parts": []
+    }
+  ],
+  "spacing_examples": [
+    {
+      "member": "0.1MPI/WT16a total left_3D_slice__s601.json",
+      "group": "Cortex",
+      "points": 8,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.3500000000002501,
+        "q25": 0.3506687908930593,
+        "median": 0.3633620653248264,
+        "q75": 0.45651660936159244,
+        "max": 0.5488624600020499
+      },
+      "points_with_neighbour_below_1_um": 8
+    },
+    {
+      "member": "0.2MPI/WT16b total left_3D_slice__s701.json",
+      "group": "Cortex",
+      "points": 59,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.34999999999953957,
+        "q25": 0.35089172118929546,
+        "median": 0.350891721190713,
+        "q75": 0.35178118198555863,
+        "max": 0.42646805273062827
+      },
+      "points_with_neighbour_below_1_um": 59
+    },
+    {
+      "member": "0.3MPI/WT16c total left_3D_slice__s801.json",
+      "group": "Cortex",
+      "points": 1875,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.3500000000002501,
+        "q25": 0.37499999999965894,
+        "median": 0.37499999999965894,
+        "q75": 0.3758324094589431,
+        "max": 608.2341680019301
+      },
+      "points_with_neighbour_below_1_um": 1846
+    },
+    {
+      "member": "0.5MPI/WT12 total left_3D_slice__s001.json",
+      "group": "Cortex",
+      "points": 2328,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.37499999999965894,
+        "q25": 0.37499999999965894,
+        "median": 0.3758324094589904,
+        "q75": 0.40000000000048885,
+        "max": 342.55212468323737
+      },
+      "points_with_neighbour_below_1_um": 2264
+    },
+    {
+      "member": "1MPI/WT9 total left_3D_slice__s258.json",
+      "group": "Cortex",
+      "points": 4706,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.4007804885460676,
+        "q25": 0.40078048854682113,
+        "median": 0.4007804885475303,
+        "q75": 0.40311288741544216,
+        "max": 253.56096530223314
+      },
+      "points_with_neighbour_below_1_um": 4638
+    },
+    {
+      "member": "3MPI/WT5 total left_3D_slice__s118.json",
+      "group": "Cortex",
+      "points": 23161,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.325960120259509,
+        "q25": 0.3508917211899536,
+        "median": 0.350891721190713,
+        "q75": 0.35178118198692204,
+        "max": 181.3186421744879
+      },
+      "points_with_neighbour_below_1_um": 23038
+    },
+    {
+      "member": "6MPI/WT10 total left_3D_slice__s401.json",
+      "group": "Cortex",
+      "points": 26404,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.3249999999994202,
+        "q25": 0.3269174207650467,
+        "median": 0.35089172119066236,
+        "q75": 0.350891721190713,
+        "max": 143.70823088814325
+      },
+      "points_with_neighbour_below_1_um": 26346
+    },
+    {
+      "member": "9MPI/WT11 total left_3D_slice__s062.json",
+      "group": "Cortex",
+      "points": 37413,
+      "nearest_point_distance_um_quantiles": {
+        "min": 0.42573465914802316,
+        "q25": 0.4257346591494418,
+        "median": 0.4506939094323129,
+        "q75": 0.4506939094330223,
+        "max": 149.49559567091003
+      },
+      "points_with_neighbour_below_1_um": 37337
+    }
+  ],
+  "spacing_selection": "First group with 2..100000 points in each folder, after sorting archive members. Descriptive examples, not representative random samples.",
+  "assumed_atlas_voxel_um": 25.0,
+  "interpretation": "The JSON count is the number of exported coordinate triples. It is not an independently supplied cell/object count. Submicrometre spacing is consistent with dense pixel samples; it does not identify the cohort's actual export settings. No object IDs or tissue-area denominators are supplied in these schemas.",
+  "missing": "Original Reference Atlas count/area rows or N2U checkpoints, section tissue masks and registration provenance, and .NUT settings (version, pixel density, splitting, pixel scale).",
+  "primary_sources": [
+    "https://nutil.readthedocs.io/en/stable/QuantifierOutput.html",
+    "https://nutil.readthedocs.io/en/latest/Quantifier.html"
+  ],
+  "source_interpretation": "Nutil documents coordinate sampling density separately from tabular object count and region area, and describes .NUT files recording settings. The documentation does not establish which settings generated this archive.",
+  "action": "Preserve published cell-body densities. Do not substitute point totals for cell counts, infer total tissue area from positives, or change fitted SIR parameters on the basis of this audit."
+}

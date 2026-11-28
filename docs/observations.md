@@ -59,3 +59,30 @@ relaxation using the voxel minimum/maximum, not completion of the section-mask
 reconstruction above. It also verifies that the published density and area
 summaries cannot simply be multiplied to recover raw integer counts or total
 sampling exposure. No observations or fitted parameters change in that audit.
+
+## What the coordinate archive contains
+
+The [archive audit](sir_report/sampling/coordinate_archive_audit.json) reads all
+904 section/hemisphere JSON files and verifies 23,014,804 coordinate triples.
+Every JSON `count` equals its number of triples. The other fields are broad
+anatomical group labels, IDs and display colours; there are no per-object IDs,
+cell-body labels, or tissue-area denominators. The accompanying workbook has
+one sheet with 495 section-to-mouse metadata rows and no count/area columns,
+hidden sheets, formulas, comments or external links. The ZIP contains no
+segmentation images, tissue masks, tabular Nutil reports or `.NUT` settings.
+
+In eight deterministic examples (one group per time-point folder), median
+nearest-point spacing is 0.35–0.45 µm, using the existing 25-µm atlas-coordinate
+scale. These are examples, not a random sample of the archive. Such spacing is
+consistent with dense pixel samples; it does not establish the actual export
+settings or permit counting cells by clustering points. Nutil documents
+[pixel-density settings for coordinate exports](https://nutil.readthedocs.io/en/latest/Quantifier.html)
+separately from [tabular object counts and region areas](https://nutil.readthedocs.io/en/stable/QuantifierOutput.html).
+The generating `.NUT` file would help establish the version and sampling settings.
+
+The coordinates remain useful for visualizing the spatial distribution of the
+exported signal. Quantitative cell-count fitting still needs the original
+count/area rows or N2U checkpoints; spatial density fitting additionally needs
+registered measured-tissue coverage. Absence of positive coordinates does not
+identify measured tissue with zero pathology. This audit changes no observations,
+SIR parameters, or observation equation.

@@ -167,6 +167,20 @@ python examples/audit_sir_pathology_channels.py --data tracer_sis/data \
   --out outputs/sir_paired_channel_audit_20261127
 ```
 
+`sampling/coordinate_archive_audit.json` verifies the full supplied coordinate
+archive and inventories its metadata workbook without changing either. It
+records aggregate file/point totals, all JSON field names, the archive hash,
+and eight deterministic point-spacing examples. Exported points are not
+established cell counts, and this archive contains no measured-tissue masks
+or tabular count/area reports. See `docs/observations.md` for the implications.
+The script uses the existing NumPy/SciPy dependencies and standard-library XLSX
+XML reading; it does not require Excel or additional workbook packages.
+
+```sh
+python examples/audit_coordinate_archive.py --archive /path/to/coordinate_archive.zip \
+  --out outputs/coordinate_archive_audit.json
+```
+
 ## Separate visibility experiment
 
 `visibility/visibility_report.pdf` tests one shared maturation rate for a visible
