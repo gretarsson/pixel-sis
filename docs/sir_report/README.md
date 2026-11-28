@@ -282,3 +282,48 @@ python examples/build_sir_sampling_report.py \
   --out docs/sir_report/sampling
 tectonic -o docs/sir_report/sampling docs/sir_report/sampling/sampling_report.tex
 ```
+
+## Tracer-direction diagnostic
+
+The separate [direction figure](direction/direction.png) tests
+
+$$Q(a)=(1-a)D^{-1}W^TD/c+aW/c,\qquad 0\leq a\leq1.$$
+
+Both components use the existing forward population-weighted normalization
+`c`; neither is normalized separately at each source. The target susceptibility
+still multiplies these contacts. All susceptibility/removal fields, initial
+counts and spatial distribution, anatomical windows and the immediate 6-µm
+readout stay fixed at the source-refit baseline. `R` remains invisible.
+
+This is a 3,117-compartment ODE screen, not a new 100-µm CTMC result. At fixed
+rates, the equal-region normalized RMSE increases from 0.83470 for retrograde
+contacts to 0.95110 for forward contacts. We then refit the total tracer and
+local rates for a retrograde-only model and refit those two rates plus `a` for
+the mixture. These are two deterministic local searches, capped at 180
+evaluations each; they stop successfully after 50 and 98 evaluations. The
+mixture starts at `a=0.03` and returns to `a=0`, giving essentially the same
+error (0.834704) as the refitted retrograde-only model. This diagnostic finds
+no useful forward contribution under the fixed fields and initial state. It
+does not establish a global optimum or exclude other bidirectional models.
+
+The right-hand panels show the fitted mean curves and individual mouse records
+on each region's most frequent anatomical support. Fifty PL and 55 COAp records
+are plotted; two PL records on another support are omitted from the figure,
+but all 18,292 records enter the objective. The model curves overlap because
+the fitted forward fraction is zero. `direction/direction_audit.json` records
+the starting model, settings, grid values, both search outcomes and figure
+selection. The original reference model and fits are unchanged.
+
+```sh
+python examples/screen_sir_direction.py --data tracer_sis/data \
+  --basis outputs/sir_seed_basis_200um_20261127 \
+  --baseline outputs/sir_seed_joint_initial_20261127 \
+  --out outputs/sir_direction_refit_20261128 --max-evaluations 180
+python examples/plot_sir_direction.py --data tracer_sis/data \
+  --screen outputs/sir_direction_refit_20261128 \
+  --out docs/sir_report/direction
+```
+
+The forward aggregation is checked against explicit pairwise contacts with
+unequal populations and nonuniform susceptibility. The zero-forward screen
+reproduces the saved baseline ODE objective to numerical precision.

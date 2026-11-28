@@ -1,0 +1,149 @@
+{
+  "configuration": {
+    "basis": "outputs/sir_seed_basis_200um_20261127",
+    "baseline": "outputs/sir_seed_joint_initial_20261127",
+    "normalizer": 24.38131786148231,
+    "fixed": "Initial distribution, susceptibility and removal fields, observation windows, 6-um immediate I readout, R invisible",
+    "tracer": "Q(a) = (1-a) D^-1 W^T D/c + a W/c; no source-wise renormalization",
+    "objective": "Equal time, mouse and regional record weights; original area-proxy score also reported",
+    "fractions": [
+      0,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1
+    ],
+    "max_evaluations_per_search": 180,
+    "search_design": "One retrograde-only continuation and one bidirectional continuation from best fixed-rate grid point, minimum initial forward fraction 0.03",
+    "full_reference_validated": false
+  },
+  "baseline_summary": {
+    "parameters": [
+      0.28069807228761146,
+      0.2004662983603801,
+      0.07516022913286576,
+      0.42556557133741807,
+      0.010084554035055676,
+      0.038722341293481,
+      9.66753893552237e-05,
+      19.57878354519638,
+      1.8423306654899525,
+      97.38949142598172,
+      1.259517670999561
+    ],
+    "initial_component_counts": [
+      4994.704547812321,
+      19877.891826449784
+    ],
+    "initial_total": 24872.596374262106,
+    "projection_fraction": 0.7991884533220348,
+    "relative_rms": 0.8347045483504244,
+    "original_area_rms": 0.807178027684118,
+    "completed_starts": 1,
+    "evaluations": 400,
+    "elapsed_seconds": 144.296878834,
+    "full_reference_validated": false
+  },
+  "results": {
+    "grid": [
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 0.0,
+        "relative_rms": 0.8347045483504211,
+        "original_area_rms": 0.8071780276841085,
+        "ode_evaluations": 3300,
+        "elapsed_seconds": 5.510745709
+      },
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 0.01,
+        "relative_rms": 0.8349218446666966,
+        "original_area_rms": 0.8070193882156577,
+        "ode_evaluations": 3288,
+        "elapsed_seconds": 8.137541542
+      },
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 0.03,
+        "relative_rms": 0.836038884599903,
+        "original_area_rms": 0.8074507283284627,
+        "ode_evaluations": 3282,
+        "elapsed_seconds": 10.709078167
+      },
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 0.1,
+        "relative_rms": 0.8426553344549637,
+        "original_area_rms": 0.8127098540749192,
+        "ode_evaluations": 3294,
+        "elapsed_seconds": 13.317012541999999
+      },
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 0.3,
+        "relative_rms": 0.866119410896643,
+        "original_area_rms": 0.839558350460489,
+        "ode_evaluations": 3372,
+        "elapsed_seconds": 15.949864999999999
+      },
+      {
+        "beta_T": 0.28069807228761146,
+        "beta_L": 0.2004662983603801,
+        "forward_fraction": 1.0,
+        "relative_rms": 0.951101249404672,
+        "original_area_rms": 0.9514698142465017,
+        "ode_evaluations": 3366,
+        "elapsed_seconds": 18.614349834
+      }
+    ],
+    "searches": [
+      {
+        "beta_T": 0.28104318997432737,
+        "beta_L": 0.200266183889259,
+        "forward_fraction": 0.0,
+        "relative_rms": 0.8347040662834827,
+        "original_area_rms": 0.8071845621131082,
+        "ode_evaluations": 3288,
+        "elapsed_seconds": 39.039827209,
+        "bidirectional": false,
+        "optimizer_success": true,
+        "evaluations": 50
+      },
+      {
+        "beta_T": 0.2810307249590361,
+        "beta_L": 0.20027219119958548,
+        "forward_fraction": 0.0,
+        "relative_rms": 0.8347040737813493,
+        "original_area_rms": 0.8071844235665903,
+        "ode_evaluations": 3288,
+        "elapsed_seconds": 76.840674709,
+        "bidirectional": true,
+        "optimizer_success": true,
+        "evaluations": 98
+      }
+    ],
+    "full_reference_validated": false
+  },
+  "figure_selection": [
+    {
+      "label": "iPL",
+      "group": 85,
+      "plotted_records": 50,
+      "other_support_records": 2
+    },
+    {
+      "label": "iCOAp",
+      "group": 25,
+      "plotted_records": 55,
+      "other_support_records": 0
+    }
+  ],
+  "figure_scope": "ODE search aid, not a new full-reference CTMC validation. Left: fixed-rate equal-region objective. Right: refitted trajectories on each region's most frequent anatomical support; grey points are individual mouse records. The two model curves overlap because the fitted forward fraction is zero. All records enter the objective.",
+  "interpretation": "A single local search returned to the retrograde boundary after adjusting both spreading rates. This does not rule out other optima or models with different susceptibility/removal fields, initial conditions or observation rules."
+}
