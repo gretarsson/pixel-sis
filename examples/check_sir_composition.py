@@ -26,7 +26,13 @@ def main():
     source = json.loads((a.screen / "summary.json").read_text())
     parameters = source["parameters"]
     if a.start is not None:
-        parameters = json.loads((a.screen / "starts.json").read_text())[a.start]["parameters"]
+        source = json.loads((a.screen / "starts.json").read_text())[a.start]
+        parameters = source["parameters"]
+        if "initial_component_counts" in source:
+            raise ValueError(
+                "Joint initial fits require the selected summary and its initial source"
+            )
+    visibility_rate = source.get("visibility_rate")
     if len(parameters) not in (7, 11, 13):
         raise ValueError("Expected seven composition or eleven/thirteen regional parameters")
     if len(parameters) > 7 and a.regional_source is None:
@@ -91,6 +97,13 @@ def main():
         clearance_sampler="weighted event tree",
         regional_source=None if a.regional_source is None else str(a.regional_source),
         initial_resistance=len(parameters) == 13,
+        visibility_rate=visibility_rate,
+        readout=(
+            "Conditional mean visible subset M of I; M(0)=0, maturation at nu, "
+            "same removal hazard as I; no transmission feedback; R contributes zero."
+            if visibility_rate is not None
+            else "All I immediately visible; R contributes zero"
+        ),
     )
     (a.out / "configuration.json").write_text(json.dumps(metadata, indent=2))
     e = simulate_ensemble(
@@ -107,6 +120,7 @@ def main():
         susceptibility=None if a.prepare_susceptibility else susceptibility,
         clearance_multiplier=clearance,
         initial_removed_probabilities=initial_removed_probability,
+        visibility_rate=visibility_rate,
         progress=lambda i, n: (
             print("Reference paths", i, "/", n, flush=True) if i % 8 == 0 else None
         ),
@@ -134,6 +148,9 @@ def main():
     if initial_removed_probability is not None:
         result["initial_resistant"] = float(e["initial_removed_total_samples"].mean())
         result["final_newly_removed"] = float(e["newly_removed_total_samples"][:, -1].mean())
+    if visibility_rate is not None:
+        result["visibility_rate"] = visibility_rate
+        result["final_visible"] = float(e["visible_total_conditional_means"][:, -1].mean())
     (a.out / "summary.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2), flush=True)
 

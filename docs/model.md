@@ -74,8 +74,9 @@ uses only `I`; `R` is assumed no longer detectable by the pathology measurement.
 
 Both variants use the same exact count-process kernel. SIR output adds removed
 voxel means and Monte Carlo SEs, and per-path totals for removed and susceptible
-cells. `count_mean`, `density_samples` and `total_samples` continue to refer to
-infected cells only. Finite-state master-equation tests cover both the explicit
+cells. By default `count_mean`, `density_samples` and `total_samples` refer to
+infected cells only. The optional visibility readout below changes only the
+meaning of `density_samples`. Finite-state master-equation tests cover both the explicit
 local-contact sampler and the geometric local sampler.
 
 Independent realizations use seed `seed_base + 100003*r`. Time is in months in the
@@ -113,6 +114,34 @@ voxel with probabilities `(1-pI-pR, pI, pR)`. This preserves the infected margin
 `pI+pR <= 1`. Contacts, tissue volume and denominators retain the original `N`.
 Outputs distinguish initially resistant counts, total removed counts and newly
 removed counts. Initial resistance is not evidence of pre-experimental death.
+
+For SIR, `visibility_rate=nu` tests an additional observation hypothesis. All
+initial and newly infected cells enter `I` without a visible cell-body inclusion.
+They become visible at rate `nu` while remaining infected. Let `M_i` be the
+visible subset of `I_i`. Its maturation rate is `nu*(I_i-M_i)` and its removal
+rate is `gamma_i*M_i`. Hidden and visible infected cells have identical
+transmission and removal rates. `M(0)=0`; removed cells still give zero signal.
+The deterministic search equations add
+
+$$\dot M_i=\nu(I_i-M_i)-\gamma_iM_i,$$
+
+and use `M`, rather than `I`, in the observation map. This is one shared
+exponential maturation assumption, not a fitted arbitrary time shift.
+
+The reference simulator integrates visibility out exactly conditional on each
+SIR path. Between infected-count changes, its conditional mean `m_i` evolves as
+`dm_i/dt = nu*(I_i-m_i)`. An infection leaves `m_i` unchanged; a removal
+multiplies it by `(I_i-1)/I_i`, using the pre-removal count. Since visibility
+does not affect SIR event rates, no extra event draws are needed. At fixed
+parameters and seeds, SIR paths remain unchanged. Independent finite-state tests explicitly simulate
+the hidden/visible transitions through their full generator and check these means.
+
+With this option, `density_samples` contains projected conditional visibility
+means for each SIR path. `visible_mean`, `visible_mc_se`, and
+`visible_total_conditional_means` store the corresponding voxel estimates and
+per-path totals. These are not visible-count distribution draws. Their Monte
+Carlo SE measures uncertainty in the estimated mean, not the variance between
+animals. `count_mean` and `total_samples` still describe all infected cells.
 
 The [SIR diagnostic report](sir_report/sir_fit_report.pdf) tests a tracer-defined
 initial distribution and fields built from independent MERFISH composition.

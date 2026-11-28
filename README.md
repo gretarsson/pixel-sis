@@ -174,6 +174,13 @@ uncertainty remain; the regions were selected after examining residuals. See the
 [reproduction instructions](docs/sir_report/README.md) and
 [machine-readable comparison](docs/sir_report/metrics.json).
 
+A separate [visibility experiment](docs/sir_report/visibility/visibility_report.pdf)
+tests whether affected cells develop visible cell-body inclusions at a shared
+rate. It keeps the SIR spreading rules, uses only the visible subset for the
+measurement, and assumes all initial affected cells are hidden. This is an
+additional observation hypothesis; the immediate-readout comparisons above
+remain separate.
+
 - [Allen voxel connectivity model](https://download.alleninstitute.org/publications/A_high_resolution_data-driven_model_of_the_mouse_connectome/)
 - [Knox et al., A high-resolution data-driven model of the mouse connectome](https://doi.org/10.1162/netn_a_00066)
 - [Allen Brain Cell Atlas MERFISH data](https://alleninstitute.github.io/abc_atlas_access/descriptions/MERFISH-C57BL6J-638850.html)

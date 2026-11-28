@@ -184,6 +184,15 @@ def local_weight_sums(N, weight, coords, index, offsets, cdf):
 
 
 @njit(cache=True)
+def visible_snapshot(infected, visible, last_update, rate, time, output):
+    """Conditional mean visibility between changes in infected counts."""
+    for i in range(len(infected)):
+        output[i] = visible[i] + (infected[i] - visible[i]) * (
+            -np.expm1(-rate * (time - last_update[i]))
+        )
+
+
+@njit(cache=True)
 def run_strength(
     initial,
     N,
@@ -222,6 +231,8 @@ def run_strength(
     local_source_strength=None,
     local_sampling_weights=None,
     initial_removed=None,
+    visibility_rate=None,
+    visible_out=None,
 ):
     if min(betaT, betaL, gamma) < 0 or not np.isfinite(betaT + betaL + gamma):
         raise ValueError("Invalid rates")
@@ -231,8 +242,15 @@ def run_strength(
         raise ValueError("Invalid tracer intensities")
     if np.any(times < 0) or np.any(np.diff(times) < 0):
         raise ValueError("Invalid times")
+    if (visibility_rate is None) != (visible_out is None):
+        raise ValueError("Visibility rate and output must be supplied together")
+    maturity = 0.0 if visibility_rate is None else visibility_rate
+    if maturity < 0 or not np.isfinite(maturity):
+        raise ValueError("Invalid visibility rate")
     np.random.seed(seed)
     I = initial.copy()
+    visible = np.zeros(len(N) if visible_out is not None else 1)
+    last_visible_update = np.zeros_like(visible)
     S = N - I
     if initial_removed is not None:
         if np.any(initial_removed < 0) or np.any(initial_removed + I > N):
@@ -278,12 +296,20 @@ def run_strength(
                 out[k] = I
                 if removed_out is not None:
                     removed_out[k] = N - I - S
+                if visible_out is not None:
+                    visible_snapshot(
+                        I, visible, last_visible_update, maturity, times[k], visible_out[k]
+                    )
             break
         t += np.random.exponential(1 / rate)
         while obs < len(times) and times[obs] < t:
             out[obs] = I
             if removed_out is not None:
                 removed_out[obs] = N - I - S
+            if visible_out is not None:
+                visible_snapshot(
+                    I, visible, last_visible_update, maturity, times[obs], visible_out[obs]
+                )
             obs += 1
         if obs == len(times):
             break
@@ -343,6 +369,16 @@ def run_strength(
             if np.random.random() * infection_bound >= susceptibility[b]:
                 change = 0
         if change:
+            if visible_out is not None:
+                # Infection/removal depend on I, not visibility. Integrating out
+                # independent maturation is exact for its conditional mean.
+                visible[b] += (I[b] - visible[b]) * (
+                    -np.expm1(-maturity * (t - last_visible_update[b]))
+                )
+                last_visible_update[b] = t
+                if change < 0:
+                    # Removal selects a uniformly random infected cell here.
+                    visible[b] *= (I[b] - 1) / I[b]
             I[b] += change
             tree_add(tree, b, change)
             total += change

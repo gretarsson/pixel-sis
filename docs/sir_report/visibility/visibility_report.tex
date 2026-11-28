@@ -1,0 +1,88 @@
+\documentclass[10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE SIR with delayed inclusion visibility}\\[5pt]
+28 November 2026. Separate exploratory observation hypothesis.
+\end{center}
+
+\textbf{What changes.} The earlier SIR comparison assumed every affected cell
+was immediately visible as a positive cell-body profile. Here an affected cell
+starts hidden, becomes visible at one shared rate $\nu$, and remains in $I$.
+Let $M_i\leq I_i$ count visible cells. Hidden and visible cells have identical
+transmission and removal rates; visibility does not change SIR spreading.
+All initial $I$ cells are hidden, $M_i(0)=0$. Removed cells give zero signal.
+
+The count process adds maturation at rate $\nu(I_i-M_i)$. Visible cells are
+removed at rate $\gamma_iM_i$, hidden cells at $\gamma_i(I_i-M_i)$. The deterministic
+search approximation and measurement rule are
+\[
+\dot M_i=\nu(I_i-M_i)-\gamma_iM_i,
+\qquad \widehat y_r=6\cdot10^6[O\,\mathbb E M(t_r)]_{g(r)}.
+\]
+The original 6-$\mu$m profile geometry and regional sampling approximation
+remain. The final check uses the full 100-$\mu$m count CTMC, not the search ODE.
+
+\begin{center}\input{results.tex}\end{center}
+Both scores use the same 18,292 observations from 55 mice.
+We report $\sqrt{\sum w_r(\widehat y_r-y_r)^2/\sum w_ry_r^2}$; zero prediction
+scores one. Search uses equal time, mouse and regional-record weights.
+The area score instead weights records by the existing area proxies within each
+mouse, retaining equal mouse/time weighting.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{sir_initial_comparison.pdf}
+\caption{Full-reference ensemble means. Gray dots: individual mice; black dots:
+their arithmetic means. Shading: $\pm1.96$ Monte Carlo SE of the simulated mean,
+not animal variability. Lines join the evaluated measurement times.
+Both candidates use refitted parameters.}
+\end{figure}
+
+\newpage
+\textbf{Fit and interpretation.} \input{numbers.tex}
+
+\input{interpretation.tex}
+
+The visibility screen jointly refits the existing eleven rate coefficients,
+two expected initial component counts, and $\nu$. The source center stays at the
+previously selected, unregistered right-CP location $(5.05,4.15,7.05)$ mm.
+The local Gaussian has width 150 $\mu$m and cutoff 300 $\mu$m; the second
+initial component follows the frozen tracer footprint. The two counts sum to
+at most 100,000, and every initial voxel probability must be at most one.
+Initial $I_i$ is independently binomial; initial $R_i=0$.
+
+\begin{center}\small\input{parameters.tex}\end{center}
+Susceptibility coefficients $q$ and $\chi$ are dimensionless; other coefficients
+are per month. The composition fractions and bilateral BLA/SNc overrides are
+defined in the main SIR report. These are fitted voxel fields, not measured
+cell-type-specific rates. The input graph, population and observation operator
+are unchanged.
+
+\textbf{Search.} The 3,117-compartment ODE basis retains a 200-$\mu$m grid
+throughout right CP and anatomical compartments elsewhere. Three deterministic
+starts use $\nu=20,0.25,1$/month. The latter two also start BLA/SNc removal at
+$(0.2,0.3)$ and $(0.4,0.5)$/month; the first uses the earlier immediate-fit rates.
+Each has 300 evaluations; the best candidate then receives one 600-evaluation
+continuation. All four searches exhaust their budgets without convergence.
+No global optimum or equal-budget model-selection result is claimed.
+
+\textbf{Exact conditional readout.} Along each simulated SIR count path,
+between changes in $I_i$, the conditional mean $m_i$ solves
+$\dot m_i=\nu(I_i-m_i)$. A new infection leaves $m_i$ unchanged; a removal
+multiplies it by $(I_i-1)/I_i$, using the old count. This integrates maturation
+out exactly because it does not affect SIR event hazards. At fixed parameters
+and seeds, it adds no random draws and leaves SIR paths unchanged. The outputs estimate visible-cell
+means; they are not draws from the visible-count distribution.
+
+The implementation passes independent finite-state hidden/visible CTMC checks,
+an independent ODE solver comparison, and the original reference regression.
+All 76 tests pass with the local reference data. These check the stated model,
+not biological adequacy. An early excess of neuritic over cell-body positivity
+motivates testing visibility, but does not establish this one-rate mechanism:
+neurites may come from somata outside the measured region. The actual tissue
+sampling and detection operator still require reconstruction.
+\end{document}

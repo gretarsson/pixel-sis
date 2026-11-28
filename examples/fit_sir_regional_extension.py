@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from scipy import sparse
 from scipy.optimize import minimize
-from screen_sir_rates import integrate_sir
+from screen_sir_rates import integrate_sir, integrate_sir_visible
 
 from pixel_sis.observations import RegionalObservations
 
@@ -27,6 +27,11 @@ def main():
     p.add_argument("--max-evaluations", type=int, default=700)
     p.add_argument("--at-risk", action="store_true")
     p.add_argument("--continue-from", type=Path)
+    p.add_argument(
+        "--visibility",
+        action="store_true",
+        help="Fit one shared inclusion-visibility rate, with all initial I hidden",
+    )
     p.add_argument(
         "--fit-initial",
         type=Path,
@@ -103,6 +108,20 @@ def main():
             previous_state = json.loads((a.continue_from / "summary.json").read_text())
             initial_counts = previous_state.get("initial_component_counts", initial_counts)
         starts = [np.r_[s[:11], initial_counts] for s in starts]
+    if a.visibility:
+        previous_visibility = None
+        if a.continue_from is not None:
+            previous_visibility = json.loads((a.continue_from / "summary.json").read_text()).get(
+                "visibility_rate"
+            )
+        if previous_visibility is not None:
+            starts = [np.r_[s, previous_visibility] for s in starts]
+        else:
+            # Explicit deterministic sensitivity starts, not random restarts.
+            base = starts[0]
+            starts = [np.r_[base, rate] for rate in [20.0, 0.25, 1.0]]
+            starts[1][8], starts[1][10] = 0.2, 0.3
+            starts[2][8], starts[2][10] = 0.4, 0.5
     total_Q = QT.sum(0)
     total_L = LT.sum(0)
     norm = float(w @ (obs.values**2))
@@ -115,7 +134,7 @@ def main():
     def predict(parameters, rtol=2e-5):
         state_initial = initial
         if a.fit_initial is not None:
-            component_counts = parameters[11:]
+            component_counts = parameters[11:13]
             if (
                 component_counts.sum() > 100000
                 or np.max(component_counts @ fine_probability_basis) > 1
@@ -134,24 +153,47 @@ def main():
                 R0[mask] = (1 - parameters[11 + j]) * N[mask]
         if np.any(state_initial + R0 > N):
             return 100.0, 100.0, None, None, None
-        I, R, _ = integrate_sir(
-            lambda I: K @ I, N, state_initial, obs.times, gamma, rtol=rtol, initial_removed=R0
-        )
-        density = (O @ I.T).T
+        if a.visibility:
+            I, R, visible, _ = integrate_sir_visible(
+                lambda I: K @ I,
+                N,
+                state_initial,
+                obs.times,
+                gamma,
+                parameters[-1],
+                rtol=rtol,
+                initial_removed=R0,
+            )
+        else:
+            I, R, _ = integrate_sir(
+                lambda I: K @ I,
+                N,
+                state_initial,
+                obs.times,
+                gamma,
+                rtol=rtol,
+                initial_removed=R0,
+            )
+            visible = I
+        density = (O @ visible.T).T
         prediction = 6 * obs.predictions(density)
         loss = float(w @ ((prediction - obs.values) ** 2) / norm)
         area = float(original_weights @ ((prediction - obs.values) ** 2) / old_norm)
         return loss, area, I, R, density
 
     def record_parameters(parameters):
+        extra = dict(visibility_rate=float(parameters[-1])) if a.visibility else {}
+        if a.visibility:
+            parameters = parameters[:-1]
         if a.fit_initial is None:
-            return dict(parameters=parameters.tolist())
-        counts = parameters[11:]
+            return dict(parameters=parameters.tolist(), **extra)
+        counts = parameters[11:13]
         return dict(
             parameters=parameters[:11].tolist(),
             initial_component_counts=counts.tolist(),
             initial_total=float(counts.sum()),
             projection_fraction=float(counts[1] / counts.sum()),
+            **extra,
         )
 
     def objective(x):
@@ -183,6 +225,8 @@ def main():
         bounds += [(np.log(0.01), 0.0)] * 2
     if a.fit_initial is not None:
         bounds += [(np.log(0.001), np.log(100000))] * 2
+    if a.visibility:
+        bounds += [(np.log(1e-4), np.log(1000))]
     configuration = dict(
         starts=[s.tolist() for s in starts],
         bounds=bounds,
@@ -210,6 +254,9 @@ def main():
         readout_um=6,
         initially_susceptible_fraction_fitted=a.at_risk,
         continue_from=None if a.continue_from is None else str(a.continue_from),
+        basis_source=str(a.basis),
+        baseline_source=str(a.baseline),
+        diagnostic_source=str(a.diagnostic),
     )
     if a.at_risk:
         configuration["parameter_order"] += ["eligible_fraction_BLA", "eligible_fraction_SNc"]
@@ -220,6 +267,17 @@ def main():
         )
         configuration["initial_basis_source"] = str(a.fit_initial)
         configuration["initial_total_upper_bound"] = 100000
+    if a.visibility:
+        configuration["parameter_order"] += ["visibility_rate"]
+        configuration["readout"] = (
+            "Visible subset M of I; M'=nu*(I-M)-gamma*M, M(0)=0. "
+            "Visibility does not affect transmission/removal; R contributes zero."
+        )
+        configuration["visibility_start_design"] = (
+            "Continue previous visibility fit if available; otherwise three deterministic "
+            "starts at nu=20, 0.25, 1 per month, with BLA/SNc removals unchanged, "
+            "(0.2,0.3), and (0.4,0.5), respectively."
+        )
     (a.out / "configuration.json").write_text(json.dumps(configuration, indent=2))
     for j, start in enumerate(starts):
         x = np.log(start)
@@ -250,10 +308,12 @@ def main():
         loss, area, I, R, density = predict(parameters, rtol=2e-8)
         extra_arrays = {}
         if a.fit_initial is not None:
-            extra_arrays["initial_fine_mean"] = parameters[11:] @ fine_initial_basis
+            extra_arrays["initial_fine_mean"] = parameters[11:13] @ fine_initial_basis
+        if a.visibility:
+            extra_arrays["visibility_rate"] = np.array(parameters[-1])
         np.savez_compressed(
             a.out / "surrogate.npz",
-            parameters=parameters if a.fit_initial is None else parameters[:11],
+            parameters=np.array(record_parameters(parameters)["parameters"]),
             density=density,
             counts=I,
             removed=R,

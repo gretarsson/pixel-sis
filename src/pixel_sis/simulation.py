@@ -45,6 +45,7 @@ def simulate_ensemble(
     susceptibility=None,
     clearance_multiplier=None,
     initial_removed_probabilities=None,
+    visibility_rate=None,
 ):
     """Simulate independent paths without retaining all voxel trajectories.
 
@@ -57,11 +58,25 @@ def simulate_ensemble(
     law, with probabilities (1-pI-pR, pI, pR). This requires SIR and pI.
     Optional nonnegative voxel fields multiply target infection and removal
     intensities. Event thinning samples these modified rates exactly.
+    For SIR, an optional visibility_rate makes all initial/new I cells initially
+    invisible. They become visible at that rate without changing spreading or
+    removal. Observation then uses visible cells only. The visibility process is
+    integrated out exactly conditional on each I path (Rao-Blackwellization).
+    Its recorded values are conditional means, not additional CTMC count draws.
     """
     times = np.asarray(times, dtype=np.float64)
     if dynamics not in ("sis", "sir"):
         raise ValueError("Dynamics must be 'sis' or 'sir'")
     sir = dynamics == "sir"
+    if visibility_rate is not None:
+        if (
+            not sir
+            or not np.isscalar(visibility_rate)
+            or not np.isfinite(visibility_rate)
+            or visibility_rate < 0
+        ):
+            raise ValueError("Visibility rate requires SIR and a finite nonnegative scalar")
+        visibility_rate = float(visibility_rate)
     if (
         times.ndim != 1
         or not len(times)
@@ -120,6 +135,9 @@ def simulate_ensemble(
                 clearance_multiplier = field
     # Compile before recording simulation timings.
     removed_counts = np.zeros((len(times), len(model.population)), dtype=np.int32) if sir else None
+    visible_counts = (
+        np.zeros((len(times), len(model.population))) if visibility_rate is not None else None
+    )
     warm_removed = (
         None
         if initial_removed_probabilities is None
@@ -138,11 +156,16 @@ def simulate_ensemble(
         model.local_source_strength,
         model.local_target_weight,
         warm_removed,
+        visibility_rate,
+        visible_counts,
     )
     mean = np.zeros((len(times), len(model.population))) if maps else None
     m2 = np.zeros_like(mean) if maps else None
     removed_mean = np.zeros_like(mean) if maps and sir else None
     removed_m2 = np.zeros_like(mean) if maps and sir else None
+    visible_mean = np.zeros_like(mean) if maps and visibility_rate is not None else None
+    visible_m2 = np.zeros_like(visible_mean) if visible_mean is not None else None
+    visible_totals = []
     totals, densities, seconds, events = [], [], [], []
     removed_totals = []
     initial_totals = []
@@ -190,14 +213,19 @@ def simulate_ensemble(
             model.local_source_strength,
             model.local_target_weight,
             initially_removed,
+            visibility_rate,
+            visible_counts,
         )
         seconds.append(perf_counter() - before)
         totals.append(counts.sum(axis=1))
         if sir:
             removed_totals.append(removed_counts.sum(axis=1))
         events.append([attempts, changes])
+        readout = counts if visible_counts is None else visible_counts
+        if visible_counts is not None:
+            visible_totals.append(visible_counts.sum(axis=1))
         if observation is not None:
-            densities.append((observation @ counts.T).T)
+            densities.append((observation @ readout.T).T)
         if maps:
             delta = counts - mean
             mean += delta / (r + 1)
@@ -206,6 +234,10 @@ def simulate_ensemble(
                 delta_r = removed_counts - removed_mean
                 removed_mean += delta_r / (r + 1)
                 removed_m2 += delta_r * (removed_counts - removed_mean)
+            if visible_counts is not None:
+                delta_v = visible_counts - visible_mean
+                visible_mean += delta_v / (r + 1)
+                visible_m2 += delta_v * (visible_counts - visible_mean)
         if progress is not None:
             progress(r + 1, runs)
     result = dict(
@@ -237,6 +269,15 @@ def simulate_ensemble(
             result["initial_removed_mean"] = initial_removed_mean
     if observation is not None:
         result["density_samples"] = np.asarray(densities)
+    if visibility_rate is not None:
+        result["visibility_rate"] = np.array(visibility_rate)
+        result["visibility_estimator"] = np.array(
+            "Conditional expectation given SIR path; no added count-distribution samples"
+        )
+        result["visible_total_conditional_means"] = np.asarray(visible_totals)
+        if maps:
+            result["visible_mean"] = visible_mean
+            result["visible_mc_se"] = np.sqrt(np.maximum(visible_m2, 0) / (runs * (runs - 1)))
     if sir:
         result["removed_total_samples"] = np.asarray(removed_totals)
         if initial_removed_probabilities is not None:

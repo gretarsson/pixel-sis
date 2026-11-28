@@ -17,8 +17,16 @@ from scipy.optimize import differential_evolution, minimize
 from pixel_sis.observations import RegionalObservations
 
 
-def integrate_sir(
-    force, population, initial, times, gamma, rtol=2e-5, atol=1e-7, initial_removed=None
+def _integrate_sir(
+    force,
+    population,
+    initial,
+    times,
+    gamma,
+    rtol=2e-5,
+    atol=1e-7,
+    initial_removed=None,
+    visibility_rate=None,
 ):
     """Positive exponential midpoint with step doubling and frozen hazard.
 
@@ -30,24 +38,34 @@ def integrate_sir(
     S, I = N - initial - R0, np.array(initial, dtype=float)
     if R0.shape != N.shape or np.any(R0 < 0) or np.any(S < 0):
         raise ValueError("Invalid initially removed population")
+    if visibility_rate is not None and (not np.isfinite(visibility_rate) or visibility_rate < 0):
+        raise ValueError("Invalid visibility rate")
+    H = None if visibility_rate is None else I.copy()
 
-    def frozen(S, I, hazard, dt):
+    def frozen(S, I, hazard, dt, removal):
         source = np.maximum(hazard, 0)
-        difference = abs(gamma - source)
+        difference = abs(removal - source)
         factor = np.divide(
             -np.expm1(-difference * dt),
             difference,
             out=np.full_like(source, dt),
             where=difference > 1e-12,
         )
-        survival_integral = np.exp(-np.minimum(source, gamma) * dt) * factor
-        return S * np.exp(-source * dt), I * np.exp(-gamma * dt) + S * source * survival_integral
+        survival_integral = np.exp(-np.minimum(source, removal) * dt) * factor
+        return S * np.exp(-source * dt), I * np.exp(-removal * dt) + S * source * survival_integral
 
-    def step(S, I, dt):
-        _, half_I = frozen(S, I, force(I) / N, dt / 2)
-        return frozen(S, I, force(half_I) / N, dt)
+    def step(S, I, H, dt):
+        _, half_I = frozen(S, I, force(I) / N, dt / 2, gamma)
+        hazard = force(half_I) / N
+        s, i = frozen(S, I, hazard, dt, gamma)
+        h = None
+        if H is not None:
+            # H enters with every new infection, then leaves by visibility or
+            # removal. For a frozen infection hazard this is also exact.
+            _, h = frozen(S, H, hazard, dt, gamma + visibility_rate)
+        return s, i, h
 
-    outputs, removed = [], []
+    outputs, removed, visible = [], [], []
     t, dt, attempts = 0.0, 0.01, 0
     for target in times:
         while t < target:
@@ -55,23 +73,64 @@ def integrate_sir(
             attempts += 1
             if attempts > 100000 or dt < 1e-12:
                 raise RuntimeError("SIR mean integration did not converge")
-            s1, i1 = step(S, I, dt)
-            sh, ih = step(S, I, dt / 2)
-            s2, i2 = step(sh, ih, dt / 2)
+            s1, i1, h1 = step(S, I, H, dt)
+            sh, ih, hh = step(S, I, H, dt / 2)
+            s2, i2, h2 = step(sh, ih, hh, dt / 2)
             error_i = (i2 - i1) / (3 * (atol + rtol * np.maximum(I, i2)))
             error_r = (s1 + i1 - s2 - i2) / (
                 3 * (atol + rtol * np.maximum(N - S - I - R0, N - s2 - i2 - R0))
             )
             error = np.sqrt(np.mean(error_i**2 + error_r**2) / 2)
+            if H is not None:
+                error_v = ((i2 - h2) - (i1 - h1)) / (3 * (atol + rtol * np.maximum(I - H, i2 - h2)))
+                error = np.sqrt(np.mean(error_i**2 + error_r**2 + error_v**2) / 3)
             if not np.isfinite(error):
                 raise RuntimeError("Nonfinite SIR integration error")
             if error <= 1:
-                S, I = s2, i2
+                S, I, H = s2, i2, h2
                 t += dt
             dt *= 5 if error == 0 else np.clip(0.9 * error ** (-1 / 3), 0.2, 5)
         outputs.append(I.copy())
         removed.append(N - S - I)
-    return np.array(outputs), np.array(removed), attempts * 6
+        if H is not None:
+            visible.append(I - H)
+    return (
+        np.array(outputs),
+        np.array(removed),
+        None if H is None else np.array(visible),
+        attempts * 6,
+    )
+
+
+def integrate_sir(
+    force, population, initial, times, gamma, rtol=2e-5, atol=1e-7, initial_removed=None
+):
+    """Positive SIR integrator, retaining the original three-value interface."""
+    I, R, _, evaluations = _integrate_sir(
+        force, population, initial, times, gamma, rtol, atol, initial_removed
+    )
+    return I, R, evaluations
+
+
+def integrate_sir_visible(
+    force,
+    population,
+    initial,
+    times,
+    gamma,
+    visibility_rate,
+    rtol=2e-5,
+    atol=1e-7,
+    initial_removed=None,
+):
+    """SIR plus visibility: V'=mu*(I-V)-gamma*V, with V(0)=0.
+
+    Hidden H=I-V obeys a positive transition system; visibility does not feed
+    back into the infection or removal hazards. Returns I, R, V, evaluations.
+    """
+    return _integrate_sir(
+        force, population, initial, times, gamma, rtol, atol, initial_removed, visibility_rate
+    )
 
 
 class CoarseSIR:

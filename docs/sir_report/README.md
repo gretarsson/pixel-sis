@@ -166,3 +166,70 @@ Reproduce with:
 python examples/audit_sir_pathology_channels.py --data tracer_sis/data \
   --out outputs/sir_paired_channel_audit_20261127
 ```
+
+## Separate visibility experiment
+
+`visibility/visibility_report.pdf` tests one shared maturation rate for a visible
+subset of `I`. All initial affected cells are hidden, and `R` remains invisible.
+This adds an observation assumption after testing the immediate model. The
+reference simulator integrates the conditional visibility mean along each exact
+SIR path; it does not approximate the SIR transitions or draw visible-count
+distributions. See `docs/model.md` for the equations and output fields.
+
+The initial screen uses three deterministic starts, 300 evaluations each, on
+the same 3,117-compartment basis as the source-position experiment. It jointly
+refits the eleven existing rate coefficients, two initial component counts,
+and one visibility rate. The source position is held fixed at the earlier
+selected position; initial resistance is not used. All numerical jobs use one
+CPU thread. The immediate and visibility fits are finite searches with
+different histories, not an equal-budget model-selection comparison.
+
+```sh
+python examples/fit_sir_regional_extension.py --data tracer_sis/data \
+  --basis outputs/sir_seed_basis_200um_20261127 \
+  --baseline outputs/sir_composition_regions_20261127 \
+  --diagnostic outputs/sir_regional_diagnostic_20261127 \
+  --continue-from outputs/sir_seed_joint_initial_20261127 \
+  --fit-initial outputs/sir_seed_positions_20261127 --visibility \
+  --max-evaluations 300 --out outputs/sir_visibility_screen_20261128
+python examples/fit_sir_regional_extension.py --data tracer_sis/data \
+  --basis outputs/sir_seed_basis_200um_20261127 \
+  --baseline outputs/sir_composition_regions_20261127 \
+  --diagnostic outputs/sir_regional_diagnostic_20261127 \
+  --continue-from outputs/sir_visibility_screen_20261128 \
+  --fit-initial outputs/sir_seed_positions_20261127 --visibility \
+  --max-evaluations 600 --out outputs/sir_visibility_refined_20261128
+python examples/check_sir_composition.py --data tracer_sis/data \
+  --screen outputs/sir_visibility_refined_20261128 \
+  --initial-source outputs/sir_visibility_refined_20261128/surrogate.npz \
+  --regional-source outputs/sir_visibility_refined_20261128 \
+  --prepare-susceptibility --runs 64 \
+  --out outputs/sir_visibility_reference_20261128
+python examples/build_sir_visibility_report.py --data tracer_sis/data \
+  --baseline outputs/sir_seed_joint_initial_reference_20261127 \
+  --reference outputs/sir_visibility_reference_20261128 \
+  --screen outputs/sir_visibility_refined_20261128 \
+  --initial-screen outputs/sir_visibility_screen_20261128 \
+  --out docs/sir_report/visibility
+tectonic -o docs/sir_report/visibility \
+  docs/sir_report/visibility/visibility_report.tex
+```
+
+The best screen candidate receives one additional 600-evaluation continuation.
+The continuation is initialized from the recorded best candidate, not a new
+random initialization. No convergence or global-optimum claim is made.
+
+All 76 local tests pass, including independent hidden/visible finite-state
+generators, an independent ODE solution, preservation of seeded SIR paths, and
+the original full-reference SIS regression. These verify implementation rather
+than biological validity. The visibility supplement stores the completed
+reference scores and the exact fit and simulation configurations.
+
+The 64-path full-reference visibility fit scores 0.8035 under the original area
+weights and 0.8237 under equal-region weights, versus 0.8077 and 0.8359 for the
+immediate source-refit baseline. This is about 1.0% and 2.9% lower squared error,
+respectively. It reduces some early-positive predictions and changes the PL
+trajectory, but leaves major cortical discrepancies. Its fitted initial burden
+is about 61,195 cells (previously 24,873), exposing the trade-off between hidden
+burden and visibility. A single visibility rate is not a sufficient explanation
+of the data. The plot uses completed full-reference ensembles, not screen curves.

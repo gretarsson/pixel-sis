@@ -1,0 +1,603 @@
+{
+  "cases": [
+    {
+      "name": "Immediate",
+      "source": "outputs/sir_seed_joint_initial_reference_20261127",
+      "paths": 64,
+      "infected_total_means": [
+        25734.84375,
+        26628.6875,
+        27573.46875,
+        29606.40625,
+        35777.75,
+        74079.1875,
+        153858.5,
+        320559.203125
+      ],
+      "removed_total_means": [
+        217.796875,
+        487.453125,
+        799.625,
+        1600.46875,
+        4859.3125,
+        43151.0625,
+        124349.453125,
+        191775.546875
+      ],
+      "area_rms": 0.8076929996007034,
+      "area_mc_se": 0.00022957414437965425,
+      "regions_rms": 0.8359452189117855,
+      "regions_mc_se": 0.0002475646385116288
+    },
+    {
+      "name": "Visibility",
+      "source": "outputs/sir_visibility_reference_20261128",
+      "paths": 64,
+      "visibility_rate": 0.9619319630210872,
+      "intrinsic_maturation_timescale_months": 1.0395745629029256,
+      "visible_total_means": [
+        5662.4404001593075,
+        10912.608303509356,
+        15795.343189060757,
+        24614.42408345054,
+        42695.376994216625,
+        96303.83346601063,
+        174808.9712587368,
+        283988.56577536825
+      ],
+      "infected_total_means": [
+        62818.703125,
+        64560.09375,
+        66378.71875,
+        70298.734375,
+        81816.609375,
+        141293.8125,
+        228522.828125,
+        357266.203125
+      ],
+      "removed_total_means": [
+        554.734375,
+        1187.359375,
+        1906.90625,
+        3637.484375,
+        9839.09375,
+        64263.65625,
+        174573.015625,
+        273937.375
+      ],
+      "area_rms": 0.8035256381671217,
+      "area_mc_se": 0.00015204966341090696,
+      "regions_rms": 0.823723502588179,
+      "regions_mc_se": 0.00016606495221825387
+    }
+  ],
+  "provenance": {
+    "baseline": {
+      "configuration.json": {
+        "parameters": [
+          0.28069807228761146,
+          0.2004662983603801,
+          0.07516022913286576,
+          0.42556557133741807,
+          0.010084554035055676,
+          0.038722341293481,
+          9.66753893552237e-05,
+          19.57878354519638,
+          1.8423306654899525,
+          97.38949142598172,
+          1.259517670999561
+        ],
+        "source_screen": "outputs/sir_seed_joint_initial_20261127",
+        "initial_source": "outputs/sir_seed_joint_initial_20261127/surrogate.npz",
+        "expected_initial_infected": 24872.596374262106,
+        "selected_start": null,
+        "runs": 64,
+        "seed_base": 212706101,
+        "max_events": 20000000,
+        "voxel_um": 100,
+        "readout_um": 6,
+        "initial_law": "Independent binomial with screened mean",
+        "generator": "Target susceptibility multiplies infection hazards; clearance multiplies gamma_other. Exact count CTMC.",
+        "susceptibility_sampler": "prepared weighted contacts",
+        "clearance_sampler": "weighted event tree",
+        "regional_source": "outputs/sir_seed_joint_initial_20261127",
+        "initial_resistance": false
+      },
+      "summary.json": {
+        "relative_rms": 0.8076929996007034,
+        "mc_se_rms": 0.00022957414437965425,
+        "parameters": [
+          0.28069807228761146,
+          0.2004662983603801,
+          0.07516022913286576,
+          0.42556557133741807,
+          0.010084554035055676,
+          0.038722341293481,
+          9.66753893552237e-05,
+          19.57878354519638,
+          1.8423306654899525,
+          97.38949142598172,
+          1.259517670999561
+        ],
+        "runs": 64,
+        "final_infected": 320559.203125,
+        "final_removed": 191775.546875,
+        "median_seconds": 0.7782278339999991,
+        "maximum_attempts": 858043,
+        "scope": "Fresh full-reference CTMC at fixed candidate; the measurement approximation and composition-rate law remain assumptions."
+      }
+    },
+    "screen": {
+      "configuration.json": {
+        "starts": [
+          [
+            0.2630565285810287,
+            0.16330172942647053,
+            0.0950042786963882,
+            0.2798166025868971,
+            0.010199848119779266,
+            0.0337009537203967,
+            9.054970809808303e-05,
+            17.950167021170024,
+            1.001906440946837,
+            108.67929703105048,
+            0.6866918812148854,
+            3681.168123524878,
+            55265.61197231988,
+            0.8494874180879886
+          ]
+        ],
+        "bounds": [
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -4.605170185988091,
+            5.298317366548036
+          ],
+          [
+            -4.605170185988091,
+            5.298317366548036
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -4.605170185988091,
+            6.907755278982137
+          ],
+          [
+            -6.907755278982137,
+            2.302585092994046
+          ],
+          [
+            -4.605170185988091,
+            6.907755278982137
+          ],
+          [
+            -6.907755278982137,
+            2.302585092994046
+          ],
+          [
+            -6.907755278982137,
+            11.512925464970229
+          ],
+          [
+            -6.907755278982137,
+            11.512925464970229
+          ],
+          [
+            -9.210340371976182,
+            6.907755278982137
+          ]
+        ],
+        "parameter_order": [
+          "beta_T",
+          "beta_L",
+          "gamma_O",
+          "q_G",
+          "q_D",
+          "gamma_G",
+          "gamma_D",
+          "chi_BLA",
+          "gamma_BLA",
+          "chi_SNc",
+          "gamma_SNc",
+          "initial_local_count",
+          "initial_projected_count",
+          "visibility_rate"
+        ],
+        "objective": "Equal time, mouse and regional record weights across the whole cohort",
+        "bilateral_overrides": true,
+        "region_selection": "Outcome-selected diagnostic; exploratory",
+        "max_evaluations_per_start": 600,
+        "full_reference_validated": false,
+        "initial_state": "Jointly fitted local/projected expected counts; independent binomial initial law",
+        "readout_um": 6,
+        "initially_susceptible_fraction_fitted": false,
+        "continue_from": "outputs/sir_visibility_screen_20261128",
+        "basis_source": "outputs/sir_seed_basis_200um_20261127",
+        "baseline_source": "outputs/sir_composition_regions_20261127",
+        "diagnostic_source": "outputs/sir_regional_diagnostic_20261127",
+        "initial_basis_source": "outputs/sir_seed_positions_20261127",
+        "initial_total_upper_bound": 100000,
+        "readout": "Visible subset M of I; M'=nu*(I-M)-gamma*M, M(0)=0. Visibility does not affect transmission/removal; R contributes zero.",
+        "visibility_start_design": "Continue previous visibility fit if available; otherwise three deterministic starts at nu=20, 0.25, 1 per month, with BLA/SNc removals unchanged, (0.2,0.3), and (0.4,0.5), respectively."
+      },
+      "summary.json": {
+        "parameters": [
+          0.5197278590399388,
+          0.10177324457345395,
+          0.16807669300941883,
+          0.09656507306232523,
+          0.010089110681126872,
+          0.02040614156456376,
+          0.0001981089389759584,
+          17.977847126792298,
+          1.0152196716311837,
+          126.18590590774085,
+          0.7319476262199061
+        ],
+        "initial_component_counts": [
+          4838.271148111452,
+          56356.37413886557
+        ],
+        "initial_total": 61194.64528697702,
+        "projection_fraction": 0.9209363641962135,
+        "visibility_rate": 0.9619319630210872,
+        "relative_rms": 0.8240612354923025,
+        "original_area_rms": 0.8057349611091331,
+        "completed_starts": 1,
+        "evaluations": 600,
+        "elapsed_seconds": 212.6618295,
+        "full_reference_validated": false
+      },
+      "starts.json": [
+        {
+          "start": 0,
+          "parameters": [
+            0.5197278590399388,
+            0.10177324457345395,
+            0.16807669300941883,
+            0.09656507306232523,
+            0.010089110681126872,
+            0.02040614156456376,
+            0.0001981089389759584,
+            17.977847126792298,
+            1.0152196716311837,
+            126.18590590774085,
+            0.7319476262199061
+          ],
+          "initial_component_counts": [
+            4838.271148111452,
+            56356.37413886557
+          ],
+          "initial_total": 61194.64528697702,
+          "projection_fraction": 0.9209363641962135,
+          "visibility_rate": 0.9619319630210872,
+          "relative_rms": 0.8240565285128121,
+          "optimizer_success": false
+        }
+      ]
+    },
+    "reference": {
+      "configuration.json": {
+        "parameters": [
+          0.5197278590399388,
+          0.10177324457345395,
+          0.16807669300941883,
+          0.09656507306232523,
+          0.010089110681126872,
+          0.02040614156456376,
+          0.0001981089389759584,
+          17.977847126792298,
+          1.0152196716311837,
+          126.18590590774085,
+          0.7319476262199061
+        ],
+        "source_screen": "outputs/sir_visibility_refined_20261128",
+        "initial_source": "outputs/sir_visibility_refined_20261128/surrogate.npz",
+        "expected_initial_infected": 61194.645286976986,
+        "selected_start": null,
+        "runs": 64,
+        "seed_base": 212706101,
+        "max_events": 20000000,
+        "voxel_um": 100,
+        "readout_um": 6,
+        "initial_law": "Independent binomial with screened mean",
+        "generator": "Target susceptibility multiplies infection hazards; clearance multiplies gamma_other. Exact count CTMC.",
+        "susceptibility_sampler": "prepared weighted contacts",
+        "clearance_sampler": "weighted event tree",
+        "regional_source": "outputs/sir_visibility_refined_20261128",
+        "initial_resistance": false,
+        "visibility_rate": 0.9619319630210872,
+        "readout": "Conditional mean visible subset M of I; M(0)=0, maturation at nu, same removal hazard as I; no transmission feedback; R contributes zero."
+      },
+      "summary.json": {
+        "relative_rms": 0.8035256381671217,
+        "mc_se_rms": 0.00015204966341090696,
+        "parameters": [
+          0.5197278590399388,
+          0.10177324457345395,
+          0.16807669300941883,
+          0.09656507306232523,
+          0.010089110681126872,
+          0.02040614156456376,
+          0.0001981089389759584,
+          17.977847126792298,
+          1.0152196716311837,
+          126.18590590774085,
+          0.7319476262199061
+        ],
+        "runs": 64,
+        "final_infected": 357266.203125,
+        "final_removed": 273937.375,
+        "median_seconds": 1.076049125,
+        "maximum_attempts": 1154747,
+        "scope": "Fresh full-reference CTMC at fixed candidate; the measurement approximation and composition-rate law remain assumptions.",
+        "visibility_rate": 0.9619319630210872,
+        "final_visible": 283988.5657753683
+      }
+    },
+    "initial_screen": {
+      "configuration.json": {
+        "starts": [
+          [
+            0.28069807228761146,
+            0.2004662983603801,
+            0.07516022913286576,
+            0.42556557133741807,
+            0.010084554035055676,
+            0.038722341293481,
+            9.66753893552237e-05,
+            19.57878354519638,
+            1.8423306654899525,
+            97.38949142598172,
+            1.259517670999561,
+            4994.704547812321,
+            19877.891826449784,
+            20.0
+          ],
+          [
+            0.28069807228761146,
+            0.2004662983603801,
+            0.07516022913286576,
+            0.42556557133741807,
+            0.010084554035055676,
+            0.038722341293481,
+            9.66753893552237e-05,
+            19.57878354519638,
+            0.2,
+            97.38949142598172,
+            0.3,
+            4994.704547812321,
+            19877.891826449784,
+            0.25
+          ],
+          [
+            0.28069807228761146,
+            0.2004662983603801,
+            0.07516022913286576,
+            0.42556557133741807,
+            0.010084554035055676,
+            0.038722341293481,
+            9.66753893552237e-05,
+            19.57878354519638,
+            0.4,
+            97.38949142598172,
+            0.5,
+            4994.704547812321,
+            19877.891826449784,
+            1.0
+          ]
+        ],
+        "bounds": [
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -4.605170185988091,
+            5.298317366548036
+          ],
+          [
+            -4.605170185988091,
+            5.298317366548036
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -11.512925464970229,
+            3.4011973816621555
+          ],
+          [
+            -4.605170185988091,
+            6.907755278982137
+          ],
+          [
+            -6.907755278982137,
+            2.302585092994046
+          ],
+          [
+            -4.605170185988091,
+            6.907755278982137
+          ],
+          [
+            -6.907755278982137,
+            2.302585092994046
+          ],
+          [
+            -6.907755278982137,
+            11.512925464970229
+          ],
+          [
+            -6.907755278982137,
+            11.512925464970229
+          ],
+          [
+            -9.210340371976182,
+            6.907755278982137
+          ]
+        ],
+        "parameter_order": [
+          "beta_T",
+          "beta_L",
+          "gamma_O",
+          "q_G",
+          "q_D",
+          "gamma_G",
+          "gamma_D",
+          "chi_BLA",
+          "gamma_BLA",
+          "chi_SNc",
+          "gamma_SNc",
+          "initial_local_count",
+          "initial_projected_count",
+          "visibility_rate"
+        ],
+        "objective": "Equal time, mouse and regional record weights across the whole cohort",
+        "bilateral_overrides": true,
+        "region_selection": "Outcome-selected diagnostic; exploratory",
+        "max_evaluations_per_start": 300,
+        "full_reference_validated": false,
+        "initial_state": "Jointly fitted local/projected expected counts; independent binomial initial law",
+        "readout_um": 6,
+        "initially_susceptible_fraction_fitted": false,
+        "continue_from": "outputs/sir_seed_joint_initial_20261127",
+        "initial_basis_source": "outputs/sir_seed_positions_20261127",
+        "initial_total_upper_bound": 100000,
+        "readout": "Visible subset M of I; M'=nu*(I-M)-gamma*M, M(0)=0. Visibility does not affect transmission/removal; R contributes zero.",
+        "visibility_start_design": "Continue previous visibility fit if available; otherwise three deterministic starts at nu=20, 0.25, 1 per month, with BLA/SNc removals unchanged, (0.2,0.3), and (0.4,0.5), respectively."
+      },
+      "summary.json": {
+        "parameters": [
+          0.2630565285810287,
+          0.16330172942647053,
+          0.0950042786963882,
+          0.2798166025868971,
+          0.010199848119779266,
+          0.0337009537203967,
+          9.054970809808303e-05,
+          17.950167021170024,
+          1.001906440946837,
+          108.67929703105048,
+          0.6866918812148854
+        ],
+        "initial_component_counts": [
+          3681.168123524878,
+          55265.61197231988
+        ],
+        "initial_total": 58946.780095844755,
+        "projection_fraction": 0.9375509889167912,
+        "visibility_rate": 0.8494874180879886,
+        "relative_rms": 0.8260120867320025,
+        "original_area_rms": 0.8032988831715034,
+        "completed_starts": 3,
+        "evaluations": 900,
+        "elapsed_seconds": 406.72838487499996,
+        "full_reference_validated": false
+      },
+      "starts.json": [
+        {
+          "start": 0,
+          "parameters": [
+            0.28361768127538894,
+            0.18674412248462416,
+            0.1528556460051304,
+            0.3633198358175323,
+            0.017152479222398813,
+            0.019777786731393507,
+            0.0008439015858020563,
+            18.574498970830327,
+            1.287625597115304,
+            100.60227777615239,
+            0.9347318925011983
+          ],
+          "initial_component_counts": [
+            3716.562454027823,
+            35848.47525608419
+          ],
+          "initial_total": 39565.03771011201,
+          "projection_fraction": 0.906064478409989,
+          "visibility_rate": 1.4214866748235766,
+          "relative_rms": 0.8300386550149533,
+          "optimizer_success": false
+        },
+        {
+          "start": 1,
+          "parameters": [
+            0.27364078629044375,
+            0.16493813388555725,
+            0.09183301695745522,
+            0.23116865127150066,
+            0.011822106202813806,
+            0.016337078696341146,
+            6.725223075499938e-05,
+            21.83868126881717,
+            0.5035512085384867,
+            330.14554999872405,
+            0.39584914806625837
+          ],
+          "initial_component_counts": [
+            3610.82421161248,
+            95372.81781684661
+          ],
+          "initial_total": 98983.64202845909,
+          "projection_fraction": 0.9635210006662079,
+          "visibility_rate": 0.15001286866057165,
+          "relative_rms": 0.8353763083151529,
+          "optimizer_success": false
+        },
+        {
+          "start": 2,
+          "parameters": [
+            0.2630565285810287,
+            0.16330172942647053,
+            0.0950042786963882,
+            0.2798166025868971,
+            0.010199848119779266,
+            0.0337009537203967,
+            9.054970809808303e-05,
+            17.950167021170024,
+            1.001906440946837,
+            108.67929703105048,
+            0.6866918812148854
+          ],
+          "initial_component_counts": [
+            3681.168123524878,
+            55265.61197231988
+          ],
+          "initial_total": 58946.780095844755,
+          "projection_fraction": 0.9375509889167912,
+          "visibility_rate": 0.8494874180879886,
+          "relative_rms": 0.8260066720247069,
+          "optimizer_success": false
+        }
+      ]
+    }
+  }
+}
