@@ -1,0 +1,103 @@
+\documentclass[10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE How much could tissue sampling matter?}\\[5pt]
+28 November 2026. Diagnostic only; no SIR parameters or observations changed.
+\end{center}
+
+The current observation map treats sampled tissue as representative of its
+anatomical window. We instead ask how well the same fitted voxel predictions
+could agree with the data if every window and time were allowed to choose any
+nonnegative spatial weights summing to one. This is deliberately more flexible
+than an actual collection of tissue sections. Capture depth remains 6 $\mu$m,
+and the reference voxel remains 100 $\mu$m.
+
+\begin{center}\small\input{results.tex}\end{center}
+The last column refers only to squared mismatch with weighted regional means;
+scatter among observations in the same window and time is retained. These
+optimistic scores are \textbf{not new fitted-model performance}. The unknown
+sampling weights are allowed to depend on the observed values and change freely
+with region and time.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.90\linewidth]{visibility.pdf}
+\caption{The visibility candidate. Shading spans the minimum and maximum estimated
+voxel mean inside each anatomical window; it is \emph{not} a confidence band.
+The line is the uniform regional mean. Gray dots are individual mice; black dots
+use the original fitting weights. Lines join evaluated times. The most common
+reported support is shown for each label; four MOs and two PL records with other
+supports are omitted from this figure only. All records enter the diagnostic.}
+\end{figure}
+
+Spatial sampling could therefore matter substantially, but cannot account for
+every discrepancy at the current parameters and capture depth. At nine months,
+the weighted COAp mean is 46.57 profiles/mm$^2$, compared with an estimated maximum
+of 11.66 in the visibility model (14.91 in the immediate model). The visibility
+model's selected maximum voxel has a pointwise Monte Carlo SE of 1.01; this is not
+a simultaneous confidence bound on the maximum. Changing capture geometry or
+the model parameters is a different question from changing sampled locations.
+
+\newpage
+\textbf{Calculation.} Let $g$ index one anatomical window and observation time.
+For voxel volume $v=10^6\,\mu\mathrm m^3$ and fixed capture depth $h=6\,\mu\mathrm m$,
+define $\rho_i=10^6h\,\widehat{\mathbb E}M_i/v$ in profiles/mm$^2$. For the immediate
+readout, replace $M_i$ by $I_i$. Arbitrary normalized nonnegative spatial weights
+give a prediction in
+\[
+p_g\in[\ell_g,u_g],\qquad
+\ell_g=\min_{i\in g}\rho_i,\quad u_g=\max_{i\in g}\rho_i.
+\]
+Let $W_g=\sum_{r\in g}w_r$ and
+$\bar y_g=\sum_{r\in g}w_ry_r/W_g$. The least possible SSE under this relaxation is
+\[
+\sum_r w_r(y_r-\bar y_{g(r)})^2+
+\sum_g W_g\left[\bar y_g-\mathrm{clip}(\bar y_g,\ell_g,u_g)\right]^2.
+\]
+The reported RMS divides this quantity by $\sum_r w_ry_r^2$ before taking the
+square root. The algebra is exact for the saved estimated voxel means; the
+extrema themselves have simulation error. No parameter uncertainty or calibrated
+animal-noise model is supplied. This cannot establish the accuracy of a real
+section-sampling operator that has not been reconstructed.
+
+\textbf{Can the published summaries recover raw counts?}
+\input{exposure_numbers.tex}
+
+One early positive record has density 1.190643187 profiles/mm$^2$ and reported
+area 93,320.24267 $\mu$m$^2$. Their product after area conversion is approximately
+$1/9$. Under a ratio-of-means calculation with the same underlying rows, this
+would be a mean count, not the total. One count across nine rows and two counts
+across eighteen rows give the same mean. Neither row number is recovered by the
+published summary. An integer-compatibility search is an arithmetic diagnostic,
+not recovery of the generating counts or proof of an error in the study.
+
+The inspected N2U revision computes a ratio of mean object count to mean region
+area, but then assigns a different variable in the relevant branch. This source
+revision alone cannot reproduce the exports; the actual generating revision and
+raw count/area checkpoint remain unverified. No published value is altered on
+this basis. In particular, these products are not entered into a Poisson
+likelihood as if they were observed integer counts.
+
+\textbf{What is needed next.} The original Nutil Reference Atlas tables or N2U
+checkpoint containing object counts and region areas would establish aggregation
+and exposure. Registered measured-tissue masks are also needed to distinguish
+unmeasured tissue from observed tissue with zero pathology. The positive-coordinate
+archive does not supply those masks. Their location has been requested; no
+missing exposure or section geometry is fabricated.
+
+\textbf{Reproduction.} The adjacent SIR README gives commands for the three
+diagnostic and report-building scripts. The full diagnostics remain in the
+recorded local output folders; compact results and file hashes accompany this PDF.
+Two new tests check the interval projection against independent constrained
+optimization and reject inconsistent per-group ranges. These diagnostics reuse
+the completed 64-path ensembles; no new dynamical simulation was required.
+
+\small
+Sources: \href{https://github.com/jkbrynildsen/aSyn_spread/tree/895dc66cf16a3419c8018a3c7f40b08a035ca7fe/data}{published pathology and area tables};
+\href{https://github.com/DaniellaDeWeerd/NutilToUsable/blob/33e3f156d21aca66eb208164570c4ed8062e636f/app.R#L698-L710}{pinned N2U density branch};
+\href{https://github.com/DaniellaDeWeerd/NutilToUsable/blob/33e3f156d21aca66eb208164570c4ed8062e636f/app.R#L788-L805}{pinned N2U summary aggregation}.
+\end{document}

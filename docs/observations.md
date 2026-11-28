@@ -51,3 +51,11 @@ Section thickness, object geometry, and detection can affect the relationship to
 modeled cells. These are measurement questions; this roadmap does not silently
 introduce new spreading mechanisms. None of the four steps is claimed complete by
 the public package.
+
+The [sampling diagnostic](sir_report/sampling/sampling_report.pdf) now tests
+whether arbitrary spatial sampling could repair the remaining regional-mean
+errors at fixed SIR parameters and 6-µm capture depth. It is an optimistic
+relaxation using the voxel minimum/maximum, not completion of the section-mask
+reconstruction above. It also verifies that the published density and area
+summaries cannot simply be multiplied to recover raw integer counts or total
+sampling exposure. No observations or fitted parameters change in that audit.

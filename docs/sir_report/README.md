@@ -233,3 +233,38 @@ trajectory, but leaves major cortical discrepancies. Its fitted initial burden
 is about 61,195 cells (previously 24,873), exposing the trade-off between hidden
 burden and visibility. A single visibility rate is not a sufficient explanation
 of the data. The plot uses completed full-reference ensembles, not screen curves.
+
+## Sampling and count-exposure audit
+
+The separate `sampling/sampling_report.pdf` reuses those two completed 64-path
+ensembles at fixed parameters and 6-µm capture depth. It allows arbitrary
+normalized nonnegative voxel weights separately for each observed window/time,
+then projects the observed weighted mean onto the available voxel range. This
+is an optimistic diagnostic, not a reconstructed sampling map or a new fitted
+model. The formula keeps within-window/time scatter and minimizes shared-mean
+SSE exactly for the estimated voxel means. Sampling extrema have Monte Carlo
+error; selected-voxel SEs are not simultaneous confidence bounds.
+
+The count-exposure audit matches all fitted density and area values to the
+source tables. Their product generally does not recover an integer count.
+It records decimal-rounding assumptions and an additional numerical tolerance;
+neither establishes the missing number of aggregation rows. Published values
+are unchanged. Original Nutil count/area tables or N2U checkpoints are needed
+before using a raw-count likelihood with measured tissue exposure.
+
+```sh
+python examples/diagnose_sir_sampling.py --data tracer_sis/data \
+  --ensemble outputs/sir_seed_joint_initial_reference_20261127/ensemble.npz \
+  --out outputs/sir_sampling_immediate_20261128
+python examples/diagnose_sir_sampling.py --data tracer_sis/data \
+  --ensemble outputs/sir_visibility_reference_20261128/ensemble.npz \
+  --out outputs/sir_sampling_visibility_20261128
+python examples/audit_sir_count_exposure.py --data tracer_sis/data \
+  --out outputs/sir_count_exposure_audit_20261128
+python examples/build_sir_sampling_report.py \
+  --immediate outputs/sir_sampling_immediate_20261128 \
+  --visibility outputs/sir_sampling_visibility_20261128 \
+  --exposure outputs/sir_count_exposure_audit_20261128 \
+  --out docs/sir_report/sampling
+tectonic -o docs/sir_report/sampling docs/sir_report/sampling/sampling_report.tex
+```

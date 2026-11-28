@@ -1,0 +1,442 @@
+{
+  "cases": [
+    {
+      "ensemble": "outputs/sir_seed_joint_initial_reference_20261127/ensemble.npz",
+      "readout": "all I",
+      "capture_depth_um": 6.0,
+      "voxel_um": 100,
+      "original_rms": 0.8076929996007034,
+      "optimistic_sampling_rms": 0.6440210664933443,
+      "within_group_scatter": 0.33656856267569146,
+      "original_mean_mismatch": 0.31579941892829044,
+      "optimistic_sampling_mean_mismatch": 0.07819457141153321,
+      "groups_above_voxel_max": 212,
+      "groups_below_voxel_min": 387,
+      "total_observed_groups": 3553,
+      "regional_errors": [
+        {
+          "label": "iCOAp",
+          "original_mean_mismatch": 0.031052048986283932,
+          "optimistic_sampling_mean_mismatch": 0.018175363622691485
+        },
+        {
+          "label": "iBMA",
+          "original_mean_mismatch": 0.01586616059739631,
+          "optimistic_sampling_mean_mismatch": 0.008439909544552567
+        },
+        {
+          "label": "iTR",
+          "original_mean_mismatch": 0.013531130141559048,
+          "optimistic_sampling_mean_mismatch": 0.007744220389456443
+        },
+        {
+          "label": "iPA",
+          "original_mean_mismatch": 0.011479710264495879,
+          "optimistic_sampling_mean_mismatch": 0.007125079382783309
+        },
+        {
+          "label": "iACAd",
+          "original_mean_mismatch": 0.01651920835384331,
+          "optimistic_sampling_mean_mismatch": 0.00554094558341511
+        },
+        {
+          "label": "iVTA",
+          "original_mean_mismatch": 0.005944617345475782,
+          "optimistic_sampling_mean_mismatch": 0.004110826833684277
+        },
+        {
+          "label": "iCEA",
+          "original_mean_mismatch": 0.014084889364734109,
+          "optimistic_sampling_mean_mismatch": 0.003709568323953219
+        },
+        {
+          "label": "iSNc",
+          "original_mean_mismatch": 0.010753353426884658,
+          "optimistic_sampling_mean_mismatch": 0.0030053087056687256
+        },
+        {
+          "label": "iPL",
+          "original_mean_mismatch": 0.017078877690123017,
+          "optimistic_sampling_mean_mismatch": 0.0022610108762116856
+        },
+        {
+          "label": "iTEa",
+          "original_mean_mismatch": 0.002926690705907767,
+          "optimistic_sampling_mean_mismatch": 0.0018852573711966886
+        },
+        {
+          "label": "cSNc",
+          "original_mean_mismatch": 0.009638568395604825,
+          "optimistic_sampling_mean_mismatch": 0.0014682277142936868
+        },
+        {
+          "label": "cAId",
+          "original_mean_mismatch": 0.0038777177522563867,
+          "optimistic_sampling_mean_mismatch": 0.0011871100967946813
+        },
+        {
+          "label": "iECT",
+          "original_mean_mismatch": 0.0020478880529535273,
+          "optimistic_sampling_mean_mismatch": 0.0011335664403311625
+        },
+        {
+          "label": "iFRP",
+          "original_mean_mismatch": 0.003480263771507137,
+          "optimistic_sampling_mean_mismatch": 0.0009029334169958004
+        },
+        {
+          "label": "iGU",
+          "original_mean_mismatch": 0.0011058140146167055,
+          "optimistic_sampling_mean_mismatch": 0.0008625347434656731
+        },
+        {
+          "label": "iSSs",
+          "original_mean_mismatch": 0.002210489249372926,
+          "optimistic_sampling_mean_mismatch": 0.0008264726287917254
+        },
+        {
+          "label": "iBLA",
+          "original_mean_mismatch": 0.021889941344877064,
+          "optimistic_sampling_mean_mismatch": 0.0007959865058748875
+        },
+        {
+          "label": "iRH",
+          "original_mean_mismatch": 0.0015372781854781155,
+          "optimistic_sampling_mean_mismatch": 0.0007559865079008381
+        },
+        {
+          "label": "iPF",
+          "original_mean_mismatch": 0.001232421119114855,
+          "optimistic_sampling_mean_mismatch": 0.00066416712013245
+        },
+        {
+          "label": "iMOp",
+          "original_mean_mismatch": 0.004093262369169427,
+          "optimistic_sampling_mean_mismatch": 0.0006637359791451804
+        }
+      ],
+      "assumptions": "Fixed parameters, fixed 6-um capture depth unless explicitly overridden, and within-voxel homogeneous readout. One shared prediction per observed window/time. Arbitrary nonnegative normalized spatial weights may change across every window and time. This is more flexible than actual section geometry and is not a fitted measurement model.",
+      "uncertainty": "Voxel extrema use estimated ensemble means. Selected-voxel MC SEs are descriptive, not simultaneous confidence bounds on the extrema. No parameter uncertainty or calibrated animal-noise model is included.",
+      "interpretation": "This gives the optimistic SSE attainable by spatial reweighting of these estimated voxel means. Remaining mean discrepancies cannot be removed by that reweighting at these parameters and capture depth. It does not rule out different dynamics, capture geometry, detection, or sampling beyond the declared voxel model.",
+      "full_diagnostic_sha256": "899c950e4f108b9b720dc90b4350f28cbb2a9136e430f359b53eb4f3575b948d",
+      "illustrative_cells": [
+        {
+          "group": 25,
+          "month": 3.0,
+          "labels": [
+            "iCOAp"
+          ],
+          "records": 12,
+          "observed_weighted_mean": 5.240014278037196,
+          "model_uniform_mean": 0.6316067122186511,
+          "voxel_min": 0.0,
+          "voxel_max": 3.09375,
+          "selected_max_voxel_pointwise_mcse": 0.5343919692376694,
+          "feasible_shared_mean": 3.09375
+        },
+        {
+          "group": 85,
+          "month": 3.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 10,
+          "observed_weighted_mean": 35.26427113571634,
+          "model_uniform_mean": 9.042755344418042,
+          "voxel_min": 0.09375,
+          "voxel_max": 20.250000000000007,
+          "selected_max_voxel_pointwise_mcse": 1.346291201783626,
+          "feasible_shared_mean": 20.250000000000007
+        },
+        {
+          "group": 498,
+          "month": 3.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 2,
+          "observed_weighted_mean": 32.82203873004841,
+          "model_uniform_mean": 9.0144966640501,
+          "voxel_min": 0.09375,
+          "voxel_max": 20.250000000000007,
+          "selected_max_voxel_pointwise_mcse": 1.346291201783626,
+          "feasible_shared_mean": 20.250000000000007
+        },
+        {
+          "group": 25,
+          "month": 9.0,
+          "labels": [
+            "iCOAp"
+          ],
+          "records": 7,
+          "observed_weighted_mean": 46.56963926876674,
+          "model_uniform_mean": 5.308103898713833,
+          "voxel_min": 0.09375,
+          "voxel_max": 14.906250000000007,
+          "selected_max_voxel_pointwise_mcse": 1.369255451357207,
+          "feasible_shared_mean": 14.906250000000007
+        },
+        {
+          "group": 85,
+          "month": 9.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 5,
+          "observed_weighted_mean": 50.87709012753944,
+          "model_uniform_mean": 25.99680819477425,
+          "voxel_min": 1.0312500000000004,
+          "voxel_max": 55.40625000000003,
+          "selected_max_voxel_pointwise_mcse": 2.120234941075432,
+          "feasible_shared_mean": 50.87709012753944
+        }
+      ],
+      "figure_selection": [
+        {
+          "label": "iMOs",
+          "window": 64,
+          "records": 50,
+          "omitted_other_support_records": 4
+        },
+        {
+          "label": "iPL",
+          "window": 85,
+          "records": 50,
+          "omitted_other_support_records": 2
+        },
+        {
+          "label": "iBLA",
+          "window": 13,
+          "records": 55,
+          "omitted_other_support_records": 0
+        },
+        {
+          "label": "iCOAp",
+          "window": 25,
+          "records": 55,
+          "omitted_other_support_records": 0
+        }
+      ],
+      "optimistic_removable_fraction_of_mean_mismatch": 0.7523916551939916
+    },
+    {
+      "ensemble": "outputs/sir_visibility_reference_20261128/ensemble.npz",
+      "readout": "visible subset",
+      "capture_depth_um": 6.0,
+      "voxel_um": 100,
+      "original_rms": 0.8035256381671217,
+      "optimistic_sampling_rms": 0.6477266879040485,
+      "within_group_scatter": 0.33656856267569146,
+      "original_mean_mismatch": 0.3090848885161889,
+      "optimistic_sampling_mean_mismatch": 0.0829812995474573,
+      "groups_above_voxel_max": 183,
+      "groups_below_voxel_min": 543,
+      "total_observed_groups": 3553,
+      "regional_errors": [
+        {
+          "label": "iCOAp",
+          "original_mean_mismatch": 0.03243292886238426,
+          "optimistic_sampling_mean_mismatch": 0.022140824695782577
+        },
+        {
+          "label": "iBMA",
+          "original_mean_mismatch": 0.016075025295014166,
+          "optimistic_sampling_mean_mismatch": 0.008687409563328722
+        },
+        {
+          "label": "iTR",
+          "original_mean_mismatch": 0.013857737532332605,
+          "optimistic_sampling_mean_mismatch": 0.008412112686240035
+        },
+        {
+          "label": "iPA",
+          "original_mean_mismatch": 0.011526755787993928,
+          "optimistic_sampling_mean_mismatch": 0.007495466801422371
+        },
+        {
+          "label": "iSNc",
+          "original_mean_mismatch": 0.013151081010190394,
+          "optimistic_sampling_mean_mismatch": 0.006080075958246297
+        },
+        {
+          "label": "iBLA",
+          "original_mean_mismatch": 0.026287024388244765,
+          "optimistic_sampling_mean_mismatch": 0.004963099207407547
+        },
+        {
+          "label": "iVTA",
+          "original_mean_mismatch": 0.005930154036269318,
+          "optimistic_sampling_mean_mismatch": 0.004671197596658668
+        },
+        {
+          "label": "iACAd",
+          "original_mean_mismatch": 0.013252415390198117,
+          "optimistic_sampling_mean_mismatch": 0.003945521598751846
+        },
+        {
+          "label": "iCEA",
+          "original_mean_mismatch": 0.014647838739579177,
+          "optimistic_sampling_mean_mismatch": 0.0033018367766130974
+        },
+        {
+          "label": "cSNc",
+          "original_mean_mismatch": 0.00929213907244374,
+          "optimistic_sampling_mean_mismatch": 0.0026489991903893392
+        },
+        {
+          "label": "iTEa",
+          "original_mean_mismatch": 0.0028563944407779067,
+          "optimistic_sampling_mean_mismatch": 0.0016369859967130934
+        },
+        {
+          "label": "iECT",
+          "original_mean_mismatch": 0.0019771777019293823,
+          "optimistic_sampling_mean_mismatch": 0.0009354524159559215
+        },
+        {
+          "label": "iGU",
+          "original_mean_mismatch": 0.0010792293223155032,
+          "optimistic_sampling_mean_mismatch": 0.0007187538822564149
+        },
+        {
+          "label": "cAId",
+          "original_mean_mismatch": 0.00370827366855478,
+          "optimistic_sampling_mean_mismatch": 0.0006772025034629784
+        },
+        {
+          "label": "iSSs",
+          "original_mean_mismatch": 0.002181844348563394,
+          "optimistic_sampling_mean_mismatch": 0.0005730054677635222
+        },
+        {
+          "label": "iPMv",
+          "original_mean_mismatch": 0.0005882905928586748,
+          "optimistic_sampling_mean_mismatch": 0.0005334041088389915
+        },
+        {
+          "label": "iPF",
+          "original_mean_mismatch": 0.0012615299690535316,
+          "optimistic_sampling_mean_mismatch": 0.0003766979869190093
+        },
+        {
+          "label": "cECT",
+          "original_mean_mismatch": 0.0011157389352050317,
+          "optimistic_sampling_mean_mismatch": 0.00036706279318078085
+        },
+        {
+          "label": "iAUDv",
+          "original_mean_mismatch": 0.0008268447319401093,
+          "optimistic_sampling_mean_mismatch": 0.0003472058665271166
+        },
+        {
+          "label": "iSSp-ul",
+          "original_mean_mismatch": 0.0008921166722316448,
+          "optimistic_sampling_mean_mismatch": 0.0003203179103258726
+        }
+      ],
+      "assumptions": "Fixed parameters, fixed 6-um capture depth unless explicitly overridden, and within-voxel homogeneous readout. One shared prediction per observed window/time. Arbitrary nonnegative normalized spatial weights may change across every window and time. This is more flexible than actual section geometry and is not a fitted measurement model.",
+      "uncertainty": "Voxel extrema use estimated ensemble means. Selected-voxel MC SEs are descriptive, not simultaneous confidence bounds on the extrema. No parameter uncertainty or calibrated animal-noise model is included.",
+      "interpretation": "This gives the optimistic SSE attainable by spatial reweighting of these estimated voxel means. Remaining mean discrepancies cannot be removed by that reweighting at these parameters and capture depth. It does not rule out different dynamics, capture geometry, detection, or sampling beyond the declared voxel model.",
+      "full_diagnostic_sha256": "f7865495e3ef6c061490a7de95b1e08f329066f973c0f51fa13215b1b08e6c3f",
+      "illustrative_cells": [
+        {
+          "group": 25,
+          "month": 3.0,
+          "labels": [
+            "iCOAp"
+          ],
+          "records": 12,
+          "observed_weighted_mean": 5.240014278037196,
+          "model_uniform_mean": 0.6107826368236936,
+          "voxel_min": 0.0,
+          "voxel_max": 2.2675702938458517,
+          "selected_max_voxel_pointwise_mcse": 0.3728623552148888,
+          "feasible_shared_mean": 2.2675702938458517
+        },
+        {
+          "group": 85,
+          "month": 3.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 10,
+          "observed_weighted_mean": 35.26427113571634,
+          "model_uniform_mean": 15.873938513914393,
+          "voxel_min": 0.3629825579169449,
+          "voxel_max": 33.68175397966462,
+          "selected_max_voxel_pointwise_mcse": 1.4433622059588318,
+          "feasible_shared_mean": 33.68175397966462
+        },
+        {
+          "group": 498,
+          "month": 3.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 2,
+          "observed_weighted_mean": 32.82203873004841,
+          "model_uniform_mean": 15.826613580710074,
+          "voxel_min": 0.3629825579169449,
+          "voxel_max": 33.68175397966462,
+          "selected_max_voxel_pointwise_mcse": 1.4433622059588318,
+          "feasible_shared_mean": 32.82203873004841
+        },
+        {
+          "group": 25,
+          "month": 9.0,
+          "labels": [
+            "iCOAp"
+          ],
+          "records": 7,
+          "observed_weighted_mean": 46.56963926876674,
+          "model_uniform_mean": 4.392623225257017,
+          "voxel_min": 0.550223085507269,
+          "voxel_max": 11.659350439180763,
+          "selected_max_voxel_pointwise_mcse": 1.0063520877401846,
+          "feasible_shared_mean": 11.659350439180763
+        },
+        {
+          "group": 85,
+          "month": 9.0,
+          "labels": [
+            "iPL"
+          ],
+          "records": 5,
+          "observed_weighted_mean": 50.87709012753944,
+          "model_uniform_mean": 24.742390337078778,
+          "voxel_min": 0.8517851145003232,
+          "voxel_max": 51.9481131213093,
+          "selected_max_voxel_pointwise_mcse": 1.9016862500209069,
+          "feasible_shared_mean": 50.87709012753944
+        }
+      ],
+      "figure_selection": [
+        {
+          "label": "iMOs",
+          "window": 64,
+          "records": 50,
+          "omitted_other_support_records": 4
+        },
+        {
+          "label": "iPL",
+          "window": 85,
+          "records": 50,
+          "omitted_other_support_records": 2
+        },
+        {
+          "label": "iBLA",
+          "window": 13,
+          "records": 55,
+          "omitted_other_support_records": 0
+        },
+        {
+          "label": "iCOAp",
+          "window": 25,
+          "records": 55,
+          "omitted_other_support_records": 0
+        }
+      ],
+      "optimistic_removable_fraction_of_mean_mismatch": 0.7315258602715189
+    }
+  ]
+}

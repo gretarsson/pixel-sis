@@ -1,0 +1,219 @@
+{
+  "measurements_matched": 18292,
+  "support_mismatches": 0,
+  "positive_compatible_support_records": 2779,
+  "by_time": [
+    {
+      "month": 0.1,
+      "positive_records": 1,
+      "direct_product_integer_compatible": 0,
+      "some_multiplier_compatible": 1
+    },
+    {
+      "month": 0.2,
+      "positive_records": 1,
+      "direct_product_integer_compatible": 0,
+      "some_multiplier_compatible": 1
+    },
+    {
+      "month": 0.3,
+      "positive_records": 41,
+      "direct_product_integer_compatible": 3,
+      "some_multiplier_compatible": 40
+    },
+    {
+      "month": 0.5,
+      "positive_records": 128,
+      "direct_product_integer_compatible": 0,
+      "some_multiplier_compatible": 7
+    },
+    {
+      "month": 1.0,
+      "positive_records": 364,
+      "direct_product_integer_compatible": 27,
+      "some_multiplier_compatible": 348
+    },
+    {
+      "month": 3.0,
+      "positive_records": 925,
+      "direct_product_integer_compatible": 11,
+      "some_multiplier_compatible": 40
+    },
+    {
+      "month": 6.0,
+      "positive_records": 757,
+      "direct_product_integer_compatible": 74,
+      "some_multiplier_compatible": 604
+    },
+    {
+      "month": 9.0,
+      "positive_records": 562,
+      "direct_product_integer_compatible": 6,
+      "some_multiplier_compatible": 25
+    }
+  ],
+  "direct_product_integer_compatible": 121,
+  "some_multiplier_compatible": 1066,
+  "maximum_multiplier": 256,
+  "product_within_1e_minus_5_of_integer": 459,
+  "examples": [
+    {
+      "month": 0.1,
+      "label": "iCEA",
+      "density": 1.190643187,
+      "area_summary": 93320.24267,
+      "density_times_area_mm2": 0.11111111114422219,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 9,
+      "corresponding_integer": 1
+    },
+    {
+      "month": 0.2,
+      "label": "iCEA",
+      "density": 0.827428482,
+      "area_summary": 100713.6389,
+      "density_times_area_mm2": 0.08333333335172315,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 12,
+      "corresponding_integer": 1
+    },
+    {
+      "month": 0.3,
+      "label": "cGU",
+      "density": 1.572080207,
+      "area_summary": 53008.32168,
+      "density_times_area_mm2": 0.08333333331941699,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 12,
+      "corresponding_integer": 1
+    },
+    {
+      "month": 0.3,
+      "label": "iACAd",
+      "density": 2.490094097,
+      "area_summary": 68129.65238,
+      "density_times_area_mm2": 0.1696492452221,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": null,
+      "corresponding_integer": null
+    },
+    {
+      "month": 0.3,
+      "label": "iBLA",
+      "density": 0.709551385,
+      "area_summary": 117445.0999,
+      "density_times_area_mm2": 0.08333333329550836,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 12,
+      "corresponding_integer": 1
+    },
+    {
+      "month": 0.3,
+      "label": "iBLA",
+      "density": 2.94634479,
+      "area_summary": 123419.4874,
+      "density_times_area_mm2": 0.36363636368546065,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 11,
+      "corresponding_integer": 4
+    },
+    {
+      "month": 0.3,
+      "label": "iBLA",
+      "density": 19.70907978,
+      "area_summary": 121771.2864,
+      "density_times_area_mm2": 2.399999998570829,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 5,
+      "corresponding_integer": 12
+    },
+    {
+      "month": 0.3,
+      "label": "iBLA",
+      "density": 9.372308743,
+      "area_summary": 117367.0256,
+      "density_times_area_mm2": 1.1000000001707848,
+      "count_compatible_at_multiplier_one": false,
+      "product_within_1e_minus_5_of_integer": false,
+      "smallest_compatible_multiplier": 10,
+      "corresponding_integer": 11
+    }
+  ],
+  "input_files": [
+    {
+      "path": "raw_pathology/Compiled 0.1MPI Pathology Measures.csv",
+      "sha256": "2ea03250dd691ea6221cdb2be31dde6a9818052e8d938621fd13a4960c346786"
+    },
+    {
+      "path": "raw_pathology/Compiled 0.2MPI Pathology Measures.csv",
+      "sha256": "91e364da7a476f31a05e4d0466acb820ca1dee8fc13397656127f9313db24404"
+    },
+    {
+      "path": "raw_pathology/Compiled 0.3MPI Pathology Measures.csv",
+      "sha256": "1b536a0c23597f7bcd2f5e9f90f3859198ac94ca97f9cb6b323e857d0f9ee88d"
+    },
+    {
+      "path": "raw_pathology/Compiled 1MPI Pathology Measures.csv",
+      "sha256": "22a7df7fa6b557b89bc10e569dd80838c6ed05c68f9693be80393a01c5eea919"
+    },
+    {
+      "path": "raw_pathology/Compiled_0.5-9MPI_Pathology_Parent_Measures.csv",
+      "sha256": "1b721454774c771a3becc305418cdc6349f99b3c50447f64be0e0657d6e418de"
+    },
+    {
+      "path": "region_areas/0.1MPI Log10 Parent Region Area.csv",
+      "sha256": "14a3a080314df90bfca8a75647f13cfe8fe1db4eb4964668593b67152f1cf316"
+    },
+    {
+      "path": "region_areas/0.2MPI Log10 Parent Region Area.csv",
+      "sha256": "ae3c8a0b975f3ec17e3bef7d1db95c67f804795ff13ed9c3e2945f953a40d114"
+    },
+    {
+      "path": "region_areas/0.3MPI Log10 Parent Region Area.csv",
+      "sha256": "17bf94f193a9cc754464e15e4a485a59ba7770f0e0fc20a51615af362d8926ef"
+    },
+    {
+      "path": "region_areas/0.5MPI Log10 Parent Region Area.csv",
+      "sha256": "38dc220df5a17398f8cdefab897bbf3e1b06f3d859cf25941b0ecc3505092780"
+    },
+    {
+      "path": "region_areas/1MPI Log10 Parent Region Area.csv",
+      "sha256": "2c8d51e8d57811377b773dfc6d60247291c75fb8bba2e6f13c923f1d052b836e"
+    },
+    {
+      "path": "region_areas/3MPI Log10 Parent Region Area.csv",
+      "sha256": "ef615ed0f3210890ad1e3c52568ab83b4e51205c792f2367d96478cb5f8d5864"
+    },
+    {
+      "path": "region_areas/6MPI Log10 Parent Region Area.csv",
+      "sha256": "79e55cfbd86633edf1a59de316175e4f4c927c83a58601b5024eff76dc3b4b8b"
+    },
+    {
+      "path": "region_areas/9MPI Log10 Parent Region Area.csv",
+      "sha256": "5fee9d6bbfd2984a23f235d651396987acb6f310eb0f4dbbdef0819f8bd7e2e5"
+    }
+  ],
+  "arithmetic_assumption": "Each positive numeric entry is rounded to its last printed decimal place; add 1e-10 floating tolerance to integer compatibility checks. Unknown intermediate rounding or different area-processing paths can violate this assumption. A separate 1e-5 absolute product tolerance is descriptive only.",
+  "interpretation": "Density times reported area (converted from um^2 to mm^2) is generally not an integer count. Many products are compatible with averaged counts. Integer-multiplier compatibility does not establish row numbers, true counts, total exposure, or the actual generating pipeline; arbitrary multiples remain possible.",
+  "action": "Retain all published values and both existing weighting rules. Do not feed these products into a Poisson/count likelihood as observed counts. Obtain original Nutil count/area rows or N2U checkpoints before reconstructing exposure.",
+  "source_code": {
+    "url": "https://github.com/DaniellaDeWeerd/NutilToUsable/blob/33e3f156d21aca66eb208164570c4ed8062e636f/app.R",
+    "intended_density_lines": [
+      698,
+      704
+    ],
+    "aggregation_lines": [
+      788,
+      805
+    ],
+    "unresolved_assignment_line": 710,
+    "caution": "This revision computes InclPerMM2 but then assigns baseLoad. It does not establish that the published tables used this exact revision or contain that error. No values are altered."
+  }
+}
